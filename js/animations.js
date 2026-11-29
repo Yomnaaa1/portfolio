@@ -1,14 +1,14 @@
 /**
  * ==============================================================================
- * YOMNA MOHAMED — ANIMATION ENGINE
- * Interactive Canvas Background, Custom Cursor, 3D Card Tilt, Scroll Progress
+ * YOMNA MOHAMED — MOTION & ANIMATION ENGINE
+ * Subtle Data-Flow Canvas, Custom Cursor, 3D Tilt, Scroll Progress
+ * Visual Identity: Elegant Plum & Rose Gold
  * ==============================================================================
  */
 
 'use strict';
 
 const AnimationEngine = (() => {
-  // Check user preference for reduced motion
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
@@ -17,7 +17,7 @@ const AnimationEngine = (() => {
     initScrollReveal();
 
     if (!prefersReducedMotion) {
-      initCanvasBackground();
+      initDataFlowCanvas();
       if (!isTouchDevice) {
         initCustomCursor();
         initTiltCards();
@@ -54,15 +54,15 @@ const AnimationEngine = (() => {
         }
       });
     }, {
-      threshold: 0.1,
+      threshold: 0.08,
       rootMargin: '0px 0px -40px 0px'
     });
 
     revealElements.forEach(el => observer.observe(el));
   }
 
-  // 3. Interactive Background Canvas (Lightweight Floating Particles)
-  function initCanvasBackground() {
+  // 3. Subtle Data-Flow Canvas (Rose Gold & Plum Data Nodes)
+  function initDataFlowCanvas() {
     const canvas = document.getElementById('bg-canvas');
     if (!canvas) return;
 
@@ -77,7 +77,7 @@ const AnimationEngine = (() => {
       createParticles();
     };
 
-    class Particle {
+    class DataNode {
       constructor() {
         this.reset();
       }
@@ -85,11 +85,9 @@ const AnimationEngine = (() => {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
         this.size = Math.random() * 2 + 1;
-        this.baseX = this.x;
-        this.baseY = this.y;
-        this.density = (Math.random() * 20) + 1;
-        this.vx = (Math.random() - 0.5) * 0.45;
-        this.vy = (Math.random() - 0.5) * 0.45;
+        this.density = (Math.random() * 18) + 1;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
         this.alpha = Math.random() * 0.45 + 0.15;
       }
       update() {
@@ -115,11 +113,7 @@ const AnimationEngine = (() => {
         }
       }
       draw() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        ctx.fillStyle = isDark
-          ? `rgba(236, 223, 204, ${this.alpha * 0.75})`
-          : `rgba(255, 148, 148, ${this.alpha * 0.8})`;
-
+        ctx.fillStyle = `rgba(214, 166, 184, ${this.alpha * 0.75})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.closePath();
@@ -129,16 +123,14 @@ const AnimationEngine = (() => {
 
     function createParticles() {
       particles = [];
-      const count = Math.min(Math.floor((width * height) / 20000), 50);
+      const count = Math.min(Math.floor((width * height) / 22000), 45);
       for (let i = 0; i < count; i++) {
-        particles.push(new Particle());
+        particles.push(new DataNode());
       }
     }
 
     function connectLines() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const maxDistance = 110;
-
+      const maxDistance = 115;
       for (let a = 0; a < particles.length; a++) {
         for (let b = a + 1; b < particles.length; b++) {
           const dx = particles[a].x - particles[b].x;
@@ -146,11 +138,9 @@ const AnimationEngine = (() => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * (isDark ? 0.12 : 0.08);
-            ctx.strokeStyle = isDark
-              ? `rgba(236, 223, 204, ${alpha})`
-              : `rgba(255, 148, 148, ${alpha})`;
-            ctx.lineWidth = 0.8;
+            const alpha = (1 - dist / maxDistance) * 0.10;
+            ctx.strokeStyle = `rgba(214, 166, 184, ${alpha})`;
+            ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
             ctx.lineTo(particles[b].x, particles[b].y);
@@ -186,7 +176,7 @@ const AnimationEngine = (() => {
     loop();
   }
 
-  // 4. Custom Cursor with Smooth Lerp (Desktop Only)
+  // 4. Custom Trailing Cursor (Desktop Only)
   function initCustomCursor() {
     const dot = document.getElementById('cursor-dot');
     const ring = document.getElementById('cursor-ring');
@@ -216,8 +206,7 @@ const AnimationEngine = (() => {
     }
     requestAnimationFrame(renderRing);
 
-    // Interactive expansion
-    const interactiveTags = 'a, button, input, textarea, .bento-card, .filter-chip, .social-icon-btn';
+    const interactiveTags = 'a, button, input, textarea, .card-plum, .filter-lang-chip, .social-pill-link';
     document.addEventListener('mouseover', (e) => {
       if (e.target.closest(interactiveTags)) {
         ring.classList.add('cursor-hover');
@@ -248,8 +237,8 @@ const AnimationEngine = (() => {
         const cx = rect.width / 2;
         const cy = rect.height / 2;
 
-        const rotateX = ((y - cy) / cy) * -6;
-        const rotateY = ((x - cx) / cx) * 6;
+        const rotateX = ((y - cy) / cy) * -5;
+        const rotateY = ((x - cx) / cx) * 5;
 
         card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
       });

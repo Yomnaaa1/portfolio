@@ -1,30 +1,30 @@
 /* ==========================================================================
    YOMNA MOHAMED — RESPONSIVE STYLESHEET
-   Mobile-First & Breakpoints: 320px, 375px, 425px, 768px, 1024px, 1440px
-   No Horizontal Overflow | Clean Stacking | Touch-Optimized
+   Breakpoints: 320px, 375px, 640px, 860px, 1024px, 1220px
+   Zero Horizontal Overflow | Refined Mobile Typography & Stacking
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Large Screens & Laptops (<= 1200px)
    -------------------------------------------------------------------------- */
 @media (max-width: 1200px) {
-  .hero-split-grid {
+  .hero-editorial-grid {
     gap: 2.5rem;
   }
 
-  .about-bento-grid {
+  .about-editorial-grid {
     grid-template-columns: 1fr;
   }
 
-  .skills-bento-grid {
+  .skills-engineering-grid {
     grid-template-columns: 1fr;
   }
 
-  .services-bento-grid {
+  .services-editorial-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .contact-split-grid {
+  .contact-editorial-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -33,48 +33,48 @@
    2. Tablets & Small Laptops (<= 992px)
    -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
-  .hero-split-grid {
+  .hero-editorial-grid {
     grid-template-columns: 1fr;
     text-align: center;
   }
 
-  .hero-intro-col {
+  .hero-content-col {
     align-items: center;
   }
 
-  .hero-bio {
+  .hero-lead-intro {
     margin-left: auto;
     margin-right: auto;
   }
 
-  .hero-actions {
+  .hero-actions-row {
     justify-content: center;
   }
 
-  .hero-socials {
+  .hero-socials-row {
     justify-content: center;
   }
 
-  .hero-portrait-col {
-    order: -1; /* Display portrait prominently above on tablets & mobile */
+  .hero-visual-col {
+    order: -1;
     margin-bottom: 2rem;
   }
 
-  .portrait-container {
-    max-width: 340px;
+  .portrait-monogram-frame {
+    max-width: 330px;
   }
 
-  .badge-top-left {
+  .chip-top-left {
     left: -10px;
     top: 10px;
   }
 
-  .badge-bottom-right {
+  .chip-bottom-right {
     right: -10px;
     bottom: 10px;
   }
 
-  .footer-top-grid {
+  .footer-columns-grid {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
   }
@@ -84,6 +84,10 @@
    3. Mobile Navigation Breakpoint (<= 860px)
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
+  .nav-cta {
+    display: none;
+  }
+
   .mobile-toggle-btn {
     display: flex;
   }
@@ -95,9 +99,9 @@
     width: 82%;
     max-width: 380px;
     height: 100vh;
-    background: var(--main-bg);
+    background: var(--bg-primary);
     border-left: 1px solid var(--border-medium);
-    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.6);
+    box-shadow: -15px 0 40px rgba(10, 6, 14, 0.7);
     flex-direction: column;
     justify-content: center;
     padding: 3rem 2rem;
@@ -121,17 +125,8 @@
     font-weight: 700;
   }
 
-  .projects-bento-grid {
+  .projects-showcase-grid {
     grid-template-columns: 1fr;
-  }
-
-  .education-timeline-card {
-    grid-template-columns: 1fr;
-    padding: 1.75rem;
-  }
-
-  .edu-icon-col {
-    display: none;
   }
 }
 
@@ -140,110 +135,90 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .section {
-    padding: 4rem 0;
+    padding: 4.5rem 0;
   }
 
   .hero-section {
-    padding: 2rem 0 3.5rem 0;
+    padding: 2.5rem 0 4rem 0;
   }
 
-  .hero-headline {
-    font-size: 2.15rem;
-  }
-
-  .hero-actions {
+  .hero-actions-row {
     flex-direction: column;
     width: 100%;
   }
 
-  .hero-actions .btn {
+  .hero-actions-row .btn {
     width: 100%;
   }
 
-  .about-highlights-grid {
+  .about-pillars-grid {
     grid-template-columns: 1fr;
   }
 
-  .metrics-quad-grid {
+  .verified-metrics-quad {
     grid-template-columns: 1fr;
   }
 
-  .skill-badges-grid {
+  .skills-items-grid {
     grid-template-columns: 1fr;
   }
 
-  .services-bento-grid {
+  .services-editorial-grid {
     grid-template-columns: 1fr;
   }
 
-  .learning-timeline {
+  .plum-timeline-wrap {
     padding-left: 0.75rem;
   }
 
-  .learning-item {
-    padding: 1.5rem;
+  .plum-timeline-entry {
+    padding: 1.6rem;
     margin-left: 1rem;
   }
 
-  .learning-marker {
+  .timeline-luminous-node {
     left: -2.1rem;
   }
 
-  .bento-card {
+  .card-plum {
     padding: 1.65rem;
   }
 
-  .footer-top-grid {
+  .footer-columns-grid {
     grid-template-columns: 1fr;
   }
 
-  .footer-bottom-row {
+  .footer-base-row {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .toast-container {
-    bottom: 1rem;
-    right: 1rem;
-    left: 1rem;
-  }
-
-  .portrait-container {
+  .portrait-monogram-frame {
     max-width: 280px;
   }
 }
 
 /* --------------------------------------------------------------------------
-   5. Small Mobile Screens (320px - 375px)
+   5. Small Screen Telemetry Adjustment (<= 375px)
    -------------------------------------------------------------------------- */
 @media (max-width: 375px) {
   .container {
-    padding: 0 1rem;
+    padding: 0 1.15rem;
   }
 
-  .hero-name {
-    font-size: 1.75rem;
+  .hero-name-editorial {
+    font-size: 2.1rem;
   }
 
-  .hero-headline {
-    font-size: 1.85rem;
+  .hero-headline-large {
+    font-size: 1.45rem;
   }
 
-  .section-title {
-    font-size: 1.8rem;
+  .floating-telemetry-chip {
+    display: none;
   }
 
-  .project-meta-row {
+  .project-actions-strip {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-
-  .project-card-actions {
-    flex-direction: column;
-  }
-
-  .floating-badge {
-    display: none; /* Hide edge floating badges to avoid screen overflow on <= 375px */
   }
 }

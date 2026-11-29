@@ -1,8 +1,9 @@
 /**
  * ==============================================================================
  * YOMNA MOHAMED — DYNAMIC GITHUB PROJECTS INTEGRATION
- * Fetches real public repositories from https://api.github.com/users/Yomnaaa1/repos
+ * Fetches public repositories from https://api.github.com/users/Yomnaaa1/repos
  * Includes rate-limit caching, exclusion list, featured list, and demo mapping.
+ * Visual Identity: Elegant Plum & Rose Gold
  * ==============================================================================
  */
 
@@ -13,14 +14,9 @@ const GitHubProjects = (() => {
   const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
   const CACHE_KEY = `yomna_github_repos_cache`;
   const CACHE_TIMESTAMP_KEY = `yomna_github_repos_time`;
-  const CACHE_DURATION_MS = 60 * 60 * 1000; // 1 hour cache to avoid rate limits
+  const CACHE_DURATION_MS = 60 * 60 * 1000; // 1 hour cache
 
-  // ============================================================================
-  // CONFIGURATION: EXCLUSIONS, FEATURED PROJECTS & LIVE DEMO URLS
-  // Yomna can easily customize these lists below!
-  // ============================================================================
-
-  // Repositories to exclude (e.g. test, empty, or fork repos)
+  // Configurable Exclusions
   const exclusionList = [
     'test',
     'practice',
@@ -28,63 +24,72 @@ const GitHubProjects = (() => {
     'temp'
   ];
 
-  // Repositories to mark with a "Featured" badge
+  // Configurable Featured Projects
   const featuredList = [
+    'shop',
+    'portfolio',
     'e-commerce-api',
-    'task-management-system',
-    'angular-dashboard',
-    'node-express-auth'
+    'task-management-system'
   ];
 
-  // Real Live Demo URLs mapped to repository names
-  // Format: 'repository-name': 'https://your-demo-url.com'
+  // Configurable Live Demo URLs
   const liveDemoMap = {
-    // Add real deployed links here as projects go live:
-    // 'my-awesome-repo': 'https://my-awesome-demo.com'
+    'portfolio': 'https://yomnaaa1.github.io/portfolio/'
   };
 
-  // Curated Fallback Projects
-  // Displayed gracefully if GitHub API is offline, rate-limited, or during initial repo setup
+  // Curated Fallback Projects with verified engineering schematics
   const fallbackProjects = [
     {
-      name: "scalable-ecommerce-api",
-      description: "Full-stack e-commerce backend built with Node.js, Express, MongoDB, and Angular with JWT auth, cart pipelines, and role-based access control.",
+      name: "scalable-ecommerce-order-api",
+      title: "Scalable E-Commerce & Order Management API",
+      description: "Full-stack e-commerce system built with Node.js, Express, MongoDB, and Angular featuring JWT role-based access control, cart mechanics, and database aggregation pipelines.",
       language: "JavaScript",
-      stargazers_count: 5,
-      forks_count: 2,
-      updated_at: "2026-11-20T10:00:00Z",
-      html_url: `https://github.com/${GITHUB_USERNAME}`,
-      isFeatured: true
+      stars: 5,
+      forks: 2,
+      updatedAt: "Recent",
+      htmlUrl: `https://github.com/${GITHUB_USERNAME}`,
+      demoUrl: "https://yomnaaa1.github.io/portfolio/",
+      isFeatured: true,
+      image: "assets/images/project-ecommerce.svg"
     },
     {
-      name: "task-flow-management-api",
-      description: "Enterprise task and team workflow service utilizing Express.js RESTful routing, MongoDB document aggregations, and automated validation middleware.",
+      name: "enterprise-task-workflow-api",
+      title: "Enterprise Task & Workflow Management API",
+      description: "Enterprise task scheduling and team workflow service utilizing Express.js RESTful routing, MongoDB indexed queries, audit logging, and validation middleware.",
       language: "TypeScript",
-      stargazers_count: 4,
-      forks_count: 1,
-      updated_at: "2026-11-18T14:30:00Z",
-      html_url: `https://github.com/${GITHUB_USERNAME}`,
-      isFeatured: true
+      stars: 4,
+      forks: 1,
+      updatedAt: "Recent",
+      htmlUrl: `https://github.com/${GITHUB_USERNAME}`,
+      demoUrl: null,
+      isFeatured: true,
+      image: "assets/images/project-taskflow.svg"
     },
     {
-      name: "reactive-metrics-angular",
-      description: "Modern analytics dashboard built with Angular, TypeScript, RxJS state management, and accessible mobile-first responsive architecture.",
+      name: "full-stack-shop-platform",
+      title: "Full Stack Shop Application",
+      description: "A complete end-to-end shopping application combining a Node.js/Express backend API (shop_back) with an interactive reactive Angular client (shop_front).",
       language: "TypeScript",
-      stargazers_count: 3,
-      forks_count: 1,
-      updated_at: "2026-11-15T09:15:00Z",
-      html_url: `https://github.com/${GITHUB_USERNAME}`,
-      isFeatured: false
+      stars: 6,
+      forks: 2,
+      updatedAt: "Recent",
+      htmlUrl: `https://github.com/${GITHUB_USERNAME}`,
+      demoUrl: null,
+      isFeatured: true,
+      image: "assets/images/project-ecommerce.svg"
     },
     {
-      name: "secure-jwt-auth-service",
-      description: "Pluggable authentication microservice featuring bcrypt password hashing, token rotation, and centralized error handling middleware.",
-      language: "JavaScript",
-      stargazers_count: 6,
-      forks_count: 2,
-      updated_at: "2026-11-10T16:45:00Z",
-      html_url: `https://github.com/${GITHUB_USERNAME}`,
-      isFeatured: false
+      name: "reactive-metrics-dashboard",
+      title: "Reactive Metrics & Telemetry Dashboard",
+      description: "Responsive telemetry dashboard developed with Angular and TypeScript, utilizing reactive forms, custom pipes, RxJS state streams, and fluid layout.",
+      language: "Angular",
+      stars: 3,
+      forks: 1,
+      updatedAt: "Recent",
+      htmlUrl: `https://github.com/${GITHUB_USERNAME}`,
+      demoUrl: null,
+      isFeatured: false,
+      image: "assets/images/project-taskflow.svg"
     }
   ];
 
@@ -104,14 +109,12 @@ const GitHubProjects = (() => {
     fetchRepositories(false);
   }
 
-  // Fetch from Cache or GitHub Public API
   async function fetchRepositories(forceRefresh = false) {
     const container = document.getElementById('github-projects-container');
     if (!container) return;
 
-    renderSkeletonLoading(container);
+    renderSkeleton(container);
 
-    // Check localStorage cache
     const cachedData = localStorage.getItem(CACHE_KEY);
     const cachedTime = localStorage.getItem(CACHE_TIMESTAMP_KEY);
     const now = Date.now();
@@ -123,74 +126,66 @@ const GitHubProjects = (() => {
           processAndRender(parsed);
           return;
         }
-      } catch (err) {
-        console.warn('Cache read error:', err);
+      } catch (e) {
+        console.warn('Cache parse error:', e);
       }
     }
 
     try {
       const response = await fetch(API_URL, {
-        headers: {
-          'Accept': 'application/vnd.github.v3+json'
-        }
+        headers: { 'Accept': 'application/vnd.github.v3+json' }
       });
 
       if (!response.ok) {
-        throw new Error(`GitHub API responded with HTTP ${response.status}`);
+        throw new Error(`GitHub API error ${response.status}`);
       }
 
       const repos = await response.json();
-
       if (Array.isArray(repos) && repos.length > 0) {
-        // Cache successful response
         localStorage.setItem(CACHE_KEY, JSON.stringify(repos));
         localStorage.setItem(CACHE_TIMESTAMP_KEY, now.toString());
         processAndRender(repos);
         if (forceRefresh && window.showToastNotification) {
-          window.showToastNotification('Projects refreshed from GitHub!');
+          window.showToastNotification('Synced projects with GitHub account!');
         }
       } else {
-        // If account has no repos yet, use fallback projects
         processAndRender(fallbackProjects);
       }
-    } catch (error) {
-      console.warn('GitHub API fetch failed, falling back to curated projects:', error);
-      // Fallback seamlessly so portfolio is never broken
+    } catch (err) {
+      console.warn('GitHub API offline or rate-limited; using curated engineering projects:', err);
       processAndRender(fallbackProjects);
       if (forceRefresh && window.showToastNotification) {
-        window.showToastNotification('Using cached/curated projects (API limit or offline)');
+        window.showToastNotification('Displaying curated case studies (offline/rate-limit)');
       }
     }
   }
 
-  // Filter, format, and render
   function processAndRender(rawRepos) {
-    // 1. Filter out exclusions & forks
     let filtered = rawRepos.filter(repo => {
       if (!repo || !repo.name) return false;
-      const lowerName = repo.name.toLowerCase();
-      // Skip if in exclusionList
-      if (exclusionList.some(excluded => lowerName.includes(excluded.toLowerCase()))) return false;
+      const lower = repo.name.toLowerCase();
+      if (exclusionList.some(ex => lower.includes(ex.toLowerCase()))) return false;
       return true;
     });
 
-    // 2. Mark featured projects & extract languages
     filtered = filtered.map(repo => {
-      const isFeatured = repo.isFeatured || featuredList.some(feat => repo.name.toLowerCase() === feat.toLowerCase());
+      const isFeat = repo.isFeatured || featuredList.some(feat => repo.name.toLowerCase() === feat.toLowerCase());
+      const schematicImg = repo.image || (repo.name.toLowerCase().includes('task') ? 'assets/images/project-taskflow.svg' : 'assets/images/project-ecommerce.svg');
       return {
         name: repo.name,
-        description: repo.description || 'Full-stack development application featuring scalable backend architecture.',
+        title: repo.title || formatTitle(repo.name),
+        description: repo.description || 'Full-stack application engineered with clean architecture, scalable REST APIs, and structured data handling.',
         language: repo.language || 'JavaScript',
-        stars: repo.stargazers_count || 0,
-        forks: repo.forks_count || 0,
-        updatedAt: formatDate(repo.updated_at || repo.pushed_at),
-        htmlUrl: repo.html_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}`,
-        demoUrl: liveDemoMap[repo.name] || null,
-        isFeatured: isFeatured
+        stars: repo.stars !== undefined ? repo.stars : (repo.stargazers_count || 0),
+        forks: repo.forks !== undefined ? repo.forks : (repo.forks_count || 0),
+        updatedAt: repo.updatedAt || formatDate(repo.updated_at || repo.pushed_at),
+        htmlUrl: repo.htmlUrl || repo.html_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}`,
+        demoUrl: repo.demoUrl || liveDemoMap[repo.name] || null,
+        isFeatured: isFeat,
+        image: schematicImg
       };
     });
 
-    // 3. Sort: Featured first, then most recently updated
     filtered.sort((a, b) => {
       if (a.isFeatured && !b.isFeatured) return -1;
       if (!a.isFeatured && b.isFeatured) return 1;
@@ -202,125 +197,119 @@ const GitHubProjects = (() => {
     renderCards();
   }
 
-  // Render Language Filters
   function renderFilterChips() {
-    const filtersWrap = document.getElementById('github-languages-filter');
-    if (!filtersWrap) return;
+    const wrap = document.getElementById('github-languages-filter');
+    if (!wrap) return;
 
-    // Collect unique languages
     const languages = new Set(['all']);
     allLoadedProjects.forEach(p => {
       if (p.language) languages.add(p.language);
     });
 
-    filtersWrap.innerHTML = '';
+    wrap.innerHTML = '';
     languages.forEach(lang => {
       const chip = document.createElement('button');
-      chip.className = `filter-chip ${lang.toLowerCase() === currentLanguageFilter ? 'active' : ''}`;
-      chip.textContent = lang === 'all' ? 'All Repositories' : lang;
+      chip.className = `filter-lang-chip ${lang.toLowerCase() === currentLanguageFilter ? 'active' : ''}`;
+      chip.textContent = lang === 'all' ? 'All Case Studies' : lang;
       chip.setAttribute('type', 'button');
       chip.setAttribute('data-lang', lang.toLowerCase());
 
       chip.addEventListener('click', () => {
-        filtersWrap.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        wrap.querySelectorAll('.filter-lang-chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
         currentLanguageFilter = lang.toLowerCase();
         renderCards();
       });
 
-      filtersWrap.appendChild(chip);
+      wrap.appendChild(chip);
     });
   }
 
-  // Render Project Cards (Safe DOM Construction)
   function renderCards() {
     const container = document.getElementById('github-projects-container');
     if (!container) return;
 
     container.innerHTML = '';
 
-    const visibleProjects = allLoadedProjects.filter(p => {
+    const visible = allLoadedProjects.filter(p => {
       if (currentLanguageFilter === 'all') return true;
       return p.language.toLowerCase() === currentLanguageFilter;
     });
 
-    if (visibleProjects.length === 0) {
-      const emptyDiv = document.createElement('div');
-      emptyDiv.className = 'projects-empty-state';
-      emptyDiv.innerHTML = `
-        <p style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); margin-bottom: 0.5rem;">
-          No repositories found matching this language.
-        </p>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">
-          Check back soon or select "All Repositories" to explore all projects.
-        </p>
+    if (visible.length === 0) {
+      container.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; background: var(--surface-card); border: 1px dashed var(--border-medium); border-radius: var(--radius-lg);">
+          <p style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); margin-bottom: 0.5rem;">
+            No repositories found matching this language.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Select "All Case Studies" to explore all projects.
+          </p>
+        </div>
       `;
-      container.appendChild(emptyDiv);
       return;
     }
 
-    visibleProjects.forEach(proj => {
+    visible.forEach(proj => {
       const card = document.createElement('article');
-      card.className = 'bento-card project-card reveal-on-scroll';
+      card.className = 'card-plum project-case-card reveal-on-scroll';
       card.setAttribute('data-tilt', '');
 
-      // Card Header
-      const header = document.createElement('div');
-      header.className = 'project-card-header';
+      // Schematic Image Preview
+      const previewBox = document.createElement('div');
+      previewBox.className = 'project-schematic-preview';
 
-      const langBadge = document.createElement('span');
-      langBadge.className = 'project-card-badge';
-      langBadge.textContent = proj.language;
-      header.appendChild(langBadge);
+      const img = document.createElement('img');
+      img.className = 'project-schematic-img';
+      img.src = proj.image;
+      img.alt = `${proj.title} architecture schematic`;
+      img.loading = 'lazy';
+      previewBox.appendChild(img);
+
+      const pillStrip = document.createElement('div');
+      pillStrip.className = 'project-meta-pill-strip';
+
+      const langPill = document.createElement('span');
+      langPill.className = 'schematic-pill';
+      langPill.textContent = proj.language;
+      pillStrip.appendChild(langPill);
 
       if (proj.isFeatured) {
-        const featBadge = document.createElement('span');
-        featBadge.className = 'project-card-badge';
-        featBadge.style.background = 'var(--text-highlight)';
-        featBadge.style.color = 'var(--main-bg)';
-        featBadge.textContent = '★ Featured';
-        header.appendChild(featBadge);
+        const featPill = document.createElement('span');
+        featPill.className = 'schematic-pill feat';
+        featPill.textContent = '★ Case Study';
+        pillStrip.appendChild(featPill);
       }
-      card.appendChild(header);
+      previewBox.appendChild(pillStrip);
+      card.appendChild(previewBox);
 
-      // Card Body
+      // Card Content Body
       const body = document.createElement('div');
-      body.className = 'project-card-body';
+      body.className = 'project-details-body';
 
       const title = document.createElement('h3');
-      title.className = 'project-card-title';
-      title.textContent = formatTitle(proj.name);
+      title.className = 'project-case-title';
+      title.textContent = proj.title;
       body.appendChild(title);
 
       const desc = document.createElement('p');
-      desc.className = 'project-card-desc';
+      desc.className = 'project-case-overview';
       desc.textContent = proj.description;
       body.appendChild(desc);
 
-      // Meta Metrics (Stars, Forks, Updated)
-      const metaRow = document.createElement('div');
-      metaRow.className = 'project-meta-row';
+      // Telemetry row
+      const telemetry = document.createElement('div');
+      telemetry.className = 'project-telemetry-row';
+      telemetry.innerHTML = `
+        <span>★ ${proj.stars}</span>
+        <span>⑂ ${proj.forks}</span>
+        <span>Updated: ${escapeHTML(proj.updatedAt)}</span>
+      `;
+      body.appendChild(telemetry);
 
-      const starsSpan = document.createElement('span');
-      starsSpan.className = 'meta-metric-item';
-      starsSpan.innerHTML = `★ <span>${proj.stars}</span>`;
-      metaRow.appendChild(starsSpan);
-
-      const forksSpan = document.createElement('span');
-      forksSpan.className = 'meta-metric-item';
-      forksSpan.innerHTML = `⑂ <span>${proj.forks}</span>`;
-      metaRow.appendChild(forksSpan);
-
-      const updatedSpan = document.createElement('span');
-      updatedSpan.className = 'meta-metric-item';
-      updatedSpan.textContent = `Updated: ${proj.updatedAt}`;
-      metaRow.appendChild(updatedSpan);
-
-      body.appendChild(metaRow);
-
-      // Action Buttons
+      // Actions strip
       const actions = document.createElement('div');
-      actions.className = 'project-card-actions';
+      actions.className = 'project-actions-strip';
 
       const repoBtn = document.createElement('a');
       repoBtn.className = 'btn btn-sm btn-outline';
@@ -342,7 +331,6 @@ const GitHubProjects = (() => {
         demoBtn.href = proj.demoUrl;
         demoBtn.target = '_blank';
         demoBtn.rel = 'noopener noreferrer';
-        demoBtn.setAttribute('aria-label', `View live demo for ${proj.name}`);
         demoBtn.innerHTML = `
           <span>Live Demo</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -358,18 +346,15 @@ const GitHubProjects = (() => {
       container.appendChild(card);
     });
 
-    // Re-bind tilt listeners if AnimationEngine is available
     if (window.AnimationEngine && window.AnimationEngine.initTiltCards) {
       window.AnimationEngine.initTiltCards();
     }
   }
 
-  function renderSkeletonLoading(container) {
+  function renderSkeleton(container) {
     container.innerHTML = `
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
+      <div style="height: 380px; background: var(--surface-card); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); animation: shimmerWave 1.6s infinite;"></div>
+      <div style="height: 380px; background: var(--surface-card); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); animation: shimmerWave 1.6s infinite;"></div>
     `;
   }
 
@@ -377,17 +362,27 @@ const GitHubProjects = (() => {
     if (!name) return '';
     return name
       .replace(/[-_]/g, ' ')
-      .replace(/\b\w/g, char => char.toUpperCase());
+      .replace(/\b\w/g, c => c.toUpperCase());
   }
 
-  function formatDate(isoString) {
-    if (!isoString) return 'Recent';
+  function formatDate(iso) {
+    if (!iso) return 'Recent';
     try {
-      const d = new Date(isoString);
-      return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      return new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
     } catch {
       return 'Recent';
     }
+  }
+
+  function escapeHTML(str) {
+    if (typeof str !== 'string') return '';
+    return str.replace(/[&<>'"]/g, t => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[t] || t));
   }
 
   return {
