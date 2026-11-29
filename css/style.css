@@ -312,7 +312,8 @@ p {
 /* --------------------------------------------------------------------------
    5. Elegant Cards & Asymmetric Bento System
    -------------------------------------------------------------------------- */
-.card-plum {
+.card-plum,
+.bento-card {
   background: var(--surface-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -327,13 +328,15 @@ p {
               transform var(--transition-base);
 }
 
-.card-plum:hover {
+.card-plum:hover,
+.bento-card:hover {
   border-color: var(--border-medium);
   box-shadow: var(--shadow-elevated), 0 0 24px var(--glow-subtle);
 }
 
 /* Fine subtle border highlight corner */
-.card-plum::before {
+.card-plum::before,
+.bento-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -504,7 +507,8 @@ p {
   padding: 3.5rem 0 5rem 0;
 }
 
-.hero-editorial-grid {
+.hero-editorial-grid,
+.hero-split-grid {
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
   gap: 3.5rem;
@@ -512,12 +516,14 @@ p {
 }
 
 /* Left Content Column */
-.hero-content-col {
+.hero-content-col,
+.hero-intro-col {
   display: flex;
   flex-direction: column;
 }
 
-.hero-status-pill {
+.hero-status-pill,
+.hero-greeting-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -549,7 +555,8 @@ p {
   animation: pulseRipple 2s ease-out infinite;
 }
 
-.hero-name-editorial {
+.hero-name-editorial,
+.hero-name {
   font-size: clamp(2.4rem, 4.8vw, 3.8rem);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -558,7 +565,8 @@ p {
   margin-bottom: 0.4rem;
 }
 
-.hero-title-spec {
+.hero-title-spec,
+.hero-role-title {
   font-family: var(--font-tech);
   font-size: 1.05rem;
   font-weight: 500;
@@ -567,7 +575,8 @@ p {
   letter-spacing: 0.05em;
 }
 
-.hero-headline-large {
+.hero-headline-large,
+.hero-headline {
   font-size: clamp(1.6rem, 2.8vw, 2.2rem);
   font-weight: 700;
   line-height: 1.3;
@@ -576,7 +585,8 @@ p {
   margin-bottom: 1.35rem;
 }
 
-.hero-lead-intro {
+.hero-lead-intro,
+.hero-bio {
   font-size: 1.05rem;
   color: var(--text-secondary);
   line-height: 1.8;
@@ -584,7 +594,8 @@ p {
   max-width: 600px;
 }
 
-.hero-actions-row {
+.hero-actions-row,
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -592,19 +603,22 @@ p {
   margin-bottom: 2.5rem;
 }
 
-.hero-socials-row {
+.hero-socials-row,
+.hero-socials {
   display: flex;
   align-items: center;
   gap: 1.15rem;
 }
 
-.hero-social-label {
+.hero-social-label,
+.social-title {
   font-family: var(--font-tech);
   font-size: 0.8rem;
   color: var(--text-muted);
 }
 
-.social-pill-link {
+.social-pill-link,
+.social-icon-btn {
   width: 40px;
   height: 40px;
   background: var(--surface-card);
@@ -618,21 +632,24 @@ p {
   transition: all var(--transition-fast);
 }
 
-.social-pill-link:hover {
+.social-pill-link:hover,
+.social-icon-btn:hover {
   border-color: var(--color-rose-gold);
   color: var(--color-rose-gold);
   transform: translateY(-2px);
 }
 
 /* Right Column: Architectural Visual & Monogram Portrait Frame */
-.hero-visual-col {
+.hero-visual-col,
+.hero-portrait-col {
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
 }
 
-.portrait-monogram-frame {
+.portrait-monogram-frame,
+.portrait-container {
   position: relative;
   width: 100%;
   max-width: 400px;
@@ -642,7 +659,8 @@ p {
   animation: floatSlow 20s ease-in-out infinite alternate;
 }
 
-.portrait-halo-glow {
+.portrait-halo-glow,
+.portrait-glow-halo {
   position: absolute;
   top: -12px;
   left: -12px;
@@ -654,7 +672,8 @@ p {
   z-index: 1;
 }
 
-.portrait-inner-box {
+.portrait-inner-box,
+.portrait-inner-frame {
   position: relative;
   width: 100%;
   height: 100%;
@@ -673,7 +692,8 @@ p {
 }
 
 /* Optional Personal Photo Image Tag */
-.portrait-user-img {
+.portrait-user-img,
+.portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -681,14 +701,16 @@ p {
 }
 
 /* Elegant Monogram Identity Placeholder */
-.portrait-monogram-ui {
+.portrait-monogram-ui,
+.portrait-placeholder-ui {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
 }
 
-.monogram-seal {
+.monogram-seal,
+.placeholder-monogram {
   width: 90px;
   height: 90px;
   border-radius: 50%;
@@ -704,14 +726,21 @@ p {
   box-shadow: 0 0 30px var(--glow-accent);
 }
 
-.monogram-info h4 {
+.monogram-info,
+.placeholder-meta {
+  text-align: center;
+}
+
+.monogram-info h4,
+.placeholder-meta h4 {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 0.35rem;
 }
 
-.monogram-info p {
+.monogram-info p,
+.placeholder-meta p {
   font-family: var(--font-tech);
   font-size: 0.8rem;
   color: var(--color-rose-gold);
@@ -736,7 +765,8 @@ p {
 }
 
 /* Elegant architectural telemetry chips floating on corners */
-.floating-telemetry-chip {
+.floating-telemetry-chip,
+.floating-badge {
   position: absolute;
   z-index: 3;
   background: var(--surface-card);
@@ -750,19 +780,22 @@ p {
   box-shadow: var(--shadow-card);
 }
 
-.chip-top-left {
+.chip-top-left,
+.badge-top-left {
   top: 24px;
   left: -20px;
   animation: floatReverse 15s ease-in-out infinite alternate;
 }
 
-.chip-bottom-right {
+.chip-bottom-right,
+.badge-bottom-right {
   bottom: 28px;
   right: -20px;
   animation: floatSlow 17s ease-in-out infinite alternate;
 }
 
-.chip-label {
+.chip-label,
+.badge-text {
   font-family: var(--font-tech);
   font-size: 0.75rem;
   color: var(--text-primary);
@@ -776,7 +809,8 @@ p {
   margin-top: 3.5rem;
 }
 
-.scroll-indicator-anchor {
+.scroll-indicator-anchor,
+.scroll-indicator-link {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -789,11 +823,13 @@ p {
   transition: color var(--transition-fast);
 }
 
-.scroll-indicator-anchor:hover {
+.scroll-indicator-anchor:hover,
+.scroll-indicator-link:hover {
   color: var(--color-rose-gold);
 }
 
-.scroll-mouse-outline {
+.scroll-mouse-outline,
+.mouse-glyph {
   width: 22px;
   height: 34px;
   border: 2px solid var(--border-medium);
@@ -803,7 +839,8 @@ p {
   position: relative;
 }
 
-.scroll-wheel-pip {
+.scroll-wheel-pip,
+.wheel-dot {
   width: 3px;
   height: 6px;
   background-color: var(--color-rose-gold);
@@ -815,20 +852,23 @@ p {
 /* --------------------------------------------------------------------------
    8. About Section (Editorial Two-Column Layout)
    -------------------------------------------------------------------------- */
-.about-editorial-grid {
+.about-editorial-grid,
+.about-bento-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
   gap: 2.25rem;
   align-items: stretch;
 }
 
-.about-narrative-card {
+.about-narrative-card,
+.about-main-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.narrative-lead {
+.narrative-lead,
+.about-bio-lead {
   font-size: 1.1rem;
   line-height: 1.85;
   color: var(--text-secondary);
@@ -841,7 +881,8 @@ p {
 }
 
 /* Core Pillars 2x2 */
-.about-pillars-grid {
+.about-pillars-grid,
+.about-highlights-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
@@ -851,13 +892,15 @@ p {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.pillar-item {
+.pillar-item,
+.highlight-box {
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
 }
 
-.pillar-icon-box {
+.pillar-icon-box,
+.highlight-box-icon {
   width: 38px;
   height: 38px;
   border-radius: var(--radius-sm);
@@ -870,7 +913,8 @@ p {
   flex-shrink: 0;
 }
 
-.pillar-content strong {
+.pillar-content strong,
+.highlight-box-content strong {
   display: block;
   font-family: var(--font-heading);
   font-size: 0.95rem;
@@ -878,40 +922,51 @@ p {
   margin-bottom: 0.2rem;
 }
 
-.pillar-content span {
+.pillar-content span,
+.highlight-box-content span {
   font-size: 0.8rem;
   color: var(--text-muted);
   line-height: 1.4;
 }
 
 /* Secondary Column Bento Stack */
-.about-secondary-stack {
+.about-secondary-stack,
+.about-side-stack {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
 }
 
-.philosophy-bento h4 {
+.philosophy-bento,
+.philosophy-card {
+  padding: 2rem;
+}
+
+.philosophy-bento h4,
+.philosophy-card h4 {
   font-size: 1.35rem;
   font-weight: 700;
   margin-bottom: 0.85rem;
   color: var(--text-primary);
 }
 
-.philosophy-bento p {
+.philosophy-bento p,
+.philosophy-card p {
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.65;
   margin-bottom: 1.25rem;
 }
 
-.philosophy-pills-row {
+.philosophy-pills-row,
+.tag-cloud {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
 }
 
-.philosophy-pill {
+.philosophy-pill,
+.cloud-pill {
   font-family: var(--font-tech);
   font-size: 0.74rem;
   background: var(--bg-secondary);
@@ -922,13 +977,15 @@ p {
 }
 
 /* Verified Metrics Quad */
-.verified-metrics-quad {
+.verified-metrics-quad,
+.metrics-quad-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.metric-quad-cell {
+.metric-quad-cell,
+.metric-cell {
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -937,7 +994,8 @@ p {
   flex-direction: column;
 }
 
-.metric-quad-val {
+.metric-quad-val,
+.metric-cell-value {
   font-family: var(--font-heading);
   font-size: 1.85rem;
   font-weight: 800;
@@ -946,7 +1004,8 @@ p {
   margin-bottom: 0.35rem;
 }
 
-.metric-quad-label {
+.metric-quad-label,
+.metric-cell-label {
   font-size: 0.78rem;
   color: var(--text-muted);
   line-height: 1.4;
@@ -955,18 +1014,21 @@ p {
 /* --------------------------------------------------------------------------
    9. Technical Skills (Categorized Engineering Cards)
    -------------------------------------------------------------------------- */
-.skills-engineering-grid {
+.skills-engineering-grid,
+.skills-bento-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.75rem;
 }
 
-.skill-category-panel {
+.skill-category-panel,
+.skill-category-box {
   display: flex;
   flex-direction: column;
 }
 
-.category-header-row {
+.category-header-row,
+.cat-header {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -975,7 +1037,8 @@ p {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.category-icon-wrap {
+.category-icon-wrap,
+.cat-icon-wrap {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
@@ -988,25 +1051,29 @@ p {
   flex-shrink: 0;
 }
 
-.category-title {
+.category-title,
+.cat-title {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
-.category-subtext {
+.category-subtext,
+.cat-subtitle {
   font-family: var(--font-tech);
   font-size: 0.78rem;
   color: var(--text-muted);
 }
 
-.skills-items-grid {
+.skills-items-grid,
+.skill-badges-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
 }
 
-.skill-item-tile {
+.skill-item-tile,
+.skill-item-card {
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -1017,14 +1084,16 @@ p {
   transition: all var(--transition-fast);
 }
 
-.skill-item-tile:hover {
+.skill-item-tile:hover,
+.skill-item-card:hover {
   border-color: var(--border-strong);
   background: var(--surface-card-hover);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(10, 6, 14, 0.4);
 }
 
-.skill-glyph-box {
+.skill-glyph-box,
+.skill-icon-cell {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-xs);
@@ -1040,20 +1109,23 @@ p {
   color: var(--color-rose-gold);
 }
 
-.skill-meta-col {
+.skill-meta-col,
+.skill-name-col {
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-.skill-name-txt {
+.skill-name-txt,
+.skill-title-text {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--text-primary);
 }
 
-.skill-desc-txt {
+.skill-desc-txt,
+.skill-role-text {
   font-family: var(--font-tech);
   font-size: 0.72rem;
   color: var(--text-muted);
@@ -1065,13 +1137,15 @@ p {
 /* --------------------------------------------------------------------------
    10. Experience & Education Timeline
    -------------------------------------------------------------------------- */
-.plum-timeline-wrap {
+.plum-timeline-wrap,
+.learning-timeline {
   position: relative;
   max-width: 960px;
   padding-left: 2.25rem;
 }
 
-.plum-timeline-rail {
+.plum-timeline-rail,
+.learning-timeline-track {
   position: absolute;
   top: 0;
   left: 9px;
@@ -1080,13 +1154,17 @@ p {
   background: linear-gradient(180deg, var(--color-rose-gold) 0%, var(--bg-plum) 80%, transparent 100%);
 }
 
-.plum-timeline-entry {
+.plum-timeline-entry,
+.learning-item,
+.education-timeline-card {
   position: relative;
   margin-bottom: 2.5rem;
   margin-left: 1.5rem;
 }
 
-.timeline-luminous-node {
+.timeline-luminous-node,
+.learning-marker,
+.edu-icon-col {
   position: absolute;
   top: 2.5rem;
   left: -2.85rem;
@@ -1101,14 +1179,17 @@ p {
   z-index: 3;
 }
 
-.timeline-pip-core {
+.timeline-pip-core,
+.learning-dot {
   width: 6px;
   height: 6px;
   background-color: var(--color-rose-gold);
   border-radius: 50%;
 }
 
-.timeline-head-row {
+.timeline-head-row,
+.learning-top-row,
+.edu-header-split {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1117,7 +1198,9 @@ p {
   margin-bottom: 0.75rem;
 }
 
-.timeline-badge-pill {
+.timeline-badge-pill,
+.learning-badge,
+.edu-dept-tag {
   font-family: var(--font-tech);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1128,27 +1211,35 @@ p {
   border-radius: var(--radius-full);
 }
 
-.timeline-duration-lbl {
+.timeline-duration-lbl,
+.learning-duration,
+.edu-grade-label {
   font-family: var(--font-tech);
   font-size: 0.78rem;
   color: var(--text-muted);
 }
 
-.timeline-title-txt {
+.timeline-title-txt,
+.learning-title,
+.edu-institution {
   font-size: 1.45rem;
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
 
-.timeline-inst-txt {
+.timeline-inst-txt,
+.learning-inst,
+.edu-dept-title {
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--color-rose-gold);
   margin-bottom: 1rem;
 }
 
-.timeline-body-para {
+.timeline-body-para,
+.learning-text,
+.edu-body-desc {
   font-size: 0.98rem;
   line-height: 1.7;
   color: var(--text-secondary);
@@ -1157,7 +1248,8 @@ p {
 /* --------------------------------------------------------------------------
    11. Projects Section — Case Studies & Live GitHub Integration
    -------------------------------------------------------------------------- */
-.github-telemetry-header {
+.github-telemetry-header,
+.github-status-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1170,7 +1262,8 @@ p {
   margin-bottom: 2rem;
 }
 
-.github-user-spec {
+.github-user-spec,
+.github-user-badge {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -1179,7 +1272,8 @@ p {
   color: var(--text-primary);
 }
 
-.github-pulse-dot {
+.github-pulse-dot,
+.live-indicator-dot {
   width: 8px;
   height: 8px;
   background-color: var(--color-rose-gold);
@@ -1187,7 +1281,8 @@ p {
   position: relative;
 }
 
-.github-pulse-dot::after {
+.github-pulse-dot::after,
+.live-indicator-dot::after {
   content: '';
   position: absolute;
   top: -4px;
@@ -1199,7 +1294,8 @@ p {
   animation: pulseRipple 1.8s ease-out infinite;
 }
 
-.github-sync-action-btn {
+.github-sync-action-btn,
+.github-refresh-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -1214,46 +1310,22 @@ p {
   transition: all var(--transition-fast);
 }
 
-.github-sync-action-btn:hover {
+.github-sync-action-btn:hover,
+.github-refresh-btn:hover {
   border-color: var(--color-rose-gold);
   color: var(--color-rose-gold);
 }
 
-.github-language-chips-row {
+.github-language-chips-row,
+.github-filters-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-bottom: 2.25rem;
 }
 
-.filter-lang-chip {
-  font-family: var(--font-heading);
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.55rem 1.15rem;
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.filter-lang-chip:hover {
-  border-color: var(--border-medium);
-  color: var(--text-primary);
-}
-
-.filter-lang-chip.active {
-  background: var(--color-rose-gold);
-  border-color: var(--color-rose-gold);
-  color: var(--bg-primary);
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(var(--color-rose-gold-rgb), 0.3);
-}
-
-/* Projects Bento Grid */
-.projects-showcase-grid {
+.projects-showcase-grid,
+.projects-bento-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
@@ -1361,19 +1433,22 @@ p {
 /* --------------------------------------------------------------------------
    12. Services Section
    -------------------------------------------------------------------------- */
-.services-editorial-grid {
+.services-editorial-grid,
+.services-bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.75rem;
 }
 
-.service-card-item {
+.service-card-item,
+.service-item-card {
   position: relative;
   display: flex;
   flex-direction: column;
 }
 
-.service-num-index {
+.service-num-index,
+.service-card-num {
   position: absolute;
   top: 1.75rem;
   right: 1.75rem;
@@ -1383,7 +1458,8 @@ p {
   color: var(--border-medium);
 }
 
-.service-glyph-box {
+.service-glyph-box,
+.service-card-icon {
   width: 50px;
   height: 50px;
   border-radius: var(--radius-sm);
@@ -1396,14 +1472,16 @@ p {
   margin-bottom: 1.5rem;
 }
 
-.service-title-txt {
+.service-title-txt,
+.service-card-title {
   font-size: 1.25rem;
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 0.85rem;
 }
 
-.service-desc-txt {
+.service-desc-txt,
+.service-card-desc {
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--text-secondary);
@@ -1412,41 +1490,47 @@ p {
 /* --------------------------------------------------------------------------
    13. Contact Section (Direct Real Channels & Validated Form)
    -------------------------------------------------------------------------- */
-.contact-editorial-grid {
+.contact-editorial-grid,
+.contact-split-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 2.5rem;
   align-items: stretch;
 }
 
-.contact-channels-card {
+.contact-channels-card,
+.contact-info-col {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.contact-channels-title {
+.contact-channels-title,
+.contact-info-title {
   font-size: 1.75rem;
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 0.75rem;
 }
 
-.contact-channels-lead {
+.contact-channels-lead,
+.contact-info-lead {
   font-size: 0.98rem;
   color: var(--text-secondary);
   line-height: 1.6;
   margin-bottom: 2rem;
 }
 
-.channels-cards-list {
+.channels-cards-list,
+.direct-channels-list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 2rem;
 }
 
-.channel-link-box {
+.channel-link-box,
+.channel-link-card {
   display: flex;
   align-items: center;
   gap: 1rem;

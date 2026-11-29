@@ -1,7 +1,7 @@
 /**
  * ==============================================================================
  * YOMNA MOHAMED — MOTION & ANIMATION ENGINE
- * Subtle Data-Flow Canvas, Custom Cursor, 3D Tilt, Scroll Progress
+ * Subtle Data-Flow Canvas, Centered Cursor, 3D Tilt, Scroll Progress
  * Visual Identity: Elegant Plum & Rose Gold
  * ==============================================================================
  */
@@ -30,21 +30,35 @@ const AnimationEngine = (() => {
     const progressBar = document.getElementById('scroll-progress');
     if (!progressBar) return;
 
-    window.addEventListener('scroll', () => {
+    const updateProgress = () => {
       const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
       progressBar.style.width = `${scrolled}%`;
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
   }
 
-  // 2. Scroll Reveal Observer
+  // 2. Scroll Reveal Observer with Immediate In-Viewport Activation
   function initScrollReveal() {
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealElements = document.querySelectorAll('.reveal-on-scroll:not(.is-visible)');
+    if (revealElements.length === 0) return;
+
     if (prefersReducedMotion) {
       revealElements.forEach(el => el.classList.add('is-visible'));
       return;
     }
+
+    // Immediately reveal elements already inside or near viewport
+    const viewportHeight = window.innerHeight;
+    revealElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= viewportHeight * 0.95 && rect.bottom >= 0) {
+        el.classList.add('is-visible');
+      }
+    });
 
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
@@ -54,11 +68,15 @@ const AnimationEngine = (() => {
         }
       });
     }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.05,
+      rootMargin: '0px 0px -20px 0px'
     });
 
-    revealElements.forEach(el => observer.observe(el));
+    revealElements.forEach(el => {
+      if (!el.classList.contains('is-visible')) {
+        observer.observe(el);
+      }
+    });
   }
 
   // 3. Subtle Data-Flow Canvas (Rose Gold & Plum Data Nodes)
@@ -67,13 +85,21 @@ const AnimationEngine = (() => {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-    let width, height;
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
     let particles = [];
-    const mouse = { x: -1000, y: -1000, radius: 130 };
+    const mouse = { x: -1000, y: -1000, radius: 150 };
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
       createParticles();
     };
 
@@ -84,11 +110,11 @@ const AnimationEngine = (() => {
       reset() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.size = Math.random() * 2 + 1;
-        this.density = (Math.random() * 18) + 1;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = (Math.random() - 0.5) * 0.4;
-        this.alpha = Math.random() * 0.45 + 0.15;
+        this.size = Math.random() * 1.8 + 1.2;
+        this.density = Math.random() * 20 + 2;
+        this.vx = (Math.random() - 0.5) * 0.45;
+        this.vy = (Math.random() - 0.5) * 0.45;
+        this.alpha = Math.random() * 0.4 + 0.25;
       }
       update() {
         this.x += this.vx;
@@ -99,7 +125,7 @@ const AnimationEngine = (() => {
         if (this.y < 0) this.y = height;
         if (this.y > height) this.y = 0;
 
-        // Subtle mouse repulsion
+        // Interactive mouse repulsion
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -113,7 +139,7 @@ const AnimationEngine = (() => {
         }
       }
       draw() {
-        ctx.fillStyle = `rgba(214, 166, 184, ${this.alpha * 0.75})`;
+        ctx.fillStyle = `rgba(214, 166, 184, ${this.alpha})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.closePath();
@@ -123,14 +149,14 @@ const AnimationEngine = (() => {
 
     function createParticles() {
       particles = [];
-      const count = Math.min(Math.floor((width * height) / 22000), 45);
+      const count = Math.min(Math.floor((width * height) / 18000), 55);
       for (let i = 0; i < count; i++) {
         particles.push(new DataNode());
       }
     }
 
     function connectLines() {
-      const maxDistance = 115;
+      const maxDistance = 130;
       for (let a = 0; a < particles.length; a++) {
         for (let b = a + 1; b < particles.length; b++) {
           const dx = particles[a].x - particles[b].x;
@@ -138,9 +164,9 @@ const AnimationEngine = (() => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * 0.10;
+            const alpha = (1 - dist / maxDistance) * 0.22;
             ctx.strokeStyle = `rgba(214, 166, 184, ${alpha})`;
-            ctx.lineWidth = 0.75;
+            ctx.lineWidth = 0.85;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
             ctx.lineTo(particles[b].x, particles[b].y);
@@ -148,9 +174,25 @@ const AnimationEngine = (() => {
             ctx.closePath();
           }
         }
+
+        // Connect node to mouse if nearby
+        const mdx = mouse.x - particles[a].x;
+        const mdy = mouse.y - particles[a].y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < mouse.radius) {
+          const mAlpha = (1 - mdist / mouse.radius) * 0.28;
+          ctx.strokeStyle = `rgba(232, 217, 223, ${mAlpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(particles[a].x, particles[a].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+          ctx.closePath();
+        }
       }
     }
 
+    let animFrameId;
     function loop() {
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < particles.length; i++) {
@@ -158,7 +200,7 @@ const AnimationEngine = (() => {
         particles[i].draw();
       }
       connectLines();
-      requestAnimationFrame(loop);
+      animFrameId = requestAnimationFrame(loop);
     }
 
     window.addEventListener('resize', debounce(resize, 150));
@@ -176,7 +218,7 @@ const AnimationEngine = (() => {
     loop();
   }
 
-  // 4. Custom Trailing Cursor (Desktop Only)
+  // 4. Centered Trailing Cursor (Desktop Only)
   function initCustomCursor() {
     const dot = document.getElementById('cursor-dot');
     const ring = document.getElementById('cursor-ring');
@@ -195,26 +237,28 @@ const AnimationEngine = (() => {
         ring.style.opacity = '1';
         isVisible = true;
       }
-      dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+
+      // Perfectly centered on pointer
+      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
     }, { passive: true });
 
     function renderRing() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      ringX += (mouseX - ringX) * 0.22;
+      ringY += (mouseY - ringY) * 0.22;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       requestAnimationFrame(renderRing);
     }
     requestAnimationFrame(renderRing);
 
-    const interactiveTags = 'a, button, input, textarea, .card-plum, .filter-lang-chip, .social-pill-link';
+    const interactiveSelectors = 'a, button, input, textarea, .card-plum, .bento-card, .filter-lang-chip, .social-pill-link, .social-icon-btn, [data-tilt]';
     document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(interactiveTags)) {
+      if (e.target.closest(interactiveSelectors)) {
         ring.classList.add('cursor-hover');
       }
     });
 
     document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(interactiveTags)) {
+      if (e.target.closest(interactiveSelectors)) {
         ring.classList.remove('cursor-hover');
       }
     });
@@ -226,25 +270,41 @@ const AnimationEngine = (() => {
     });
   }
 
-  // 5. 3D Card Tilt Micro-Interaction
+  // 5. 3D Card Tilt Micro-Interaction with Hardware Acceleration
   function initTiltCards() {
     const cards = document.querySelectorAll('[data-tilt]');
     cards.forEach(card => {
+      if (card.__tiltAttached) return;
+      card.__tiltAttached = true;
+
+      let rafId = null;
+
+      card.addEventListener('mouseenter', () => {
+        card.style.transition = 'transform 0.1s ease-out, box-shadow 0.3s ease, border-color 0.3s ease';
+      });
+
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const cx = rect.width / 2;
-        const cy = rect.height / 2;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
 
-        const rotateX = ((y - cy) / cy) * -5;
-        const rotateY = ((x - cx) / cx) * 5;
+          const rotateX = ((y - cy) / cy) * -6;
+          const rotateY = ((x - cx) / cx) * 6;
 
-        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          card.style.boxShadow = `0 16px 36px -8px rgba(10, 6, 14, 0.75), 0 0 24px rgba(214, 166, 184, 0.14)`;
+        });
       });
 
       card.addEventListener('mouseleave', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        card.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.45s ease';
         card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        card.style.boxShadow = '';
       });
     });
   }
@@ -259,8 +319,12 @@ const AnimationEngine = (() => {
 
   return {
     init,
-    initTiltCards
+    initTiltCards,
+    initScrollReveal
   };
 })();
+
+// Attach to window so external modules can re-trigger observers and tilt
+window.AnimationEngine = AnimationEngine;
 
 document.addEventListener('DOMContentLoaded', AnimationEngine.init);

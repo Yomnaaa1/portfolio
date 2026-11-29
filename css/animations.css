@@ -1,14 +1,27 @@
 /* ==========================================================================
    YOMNA MOHAMED — MOTION & ANIMATION STYLESHEET
-   Subtle Technical Data-Flow, Technical Grid, 3D Card Tilt, Cursor & Reveals
+   Visual Identity: Elegant Plum & Rose Gold
+   Engineering Motion Language: Technical Grid, Subtle Data-Flow, 3D Tilt,
+   Luminous Ambience & Silky Scroll Reveals
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Keyframe Definitions
    -------------------------------------------------------------------------- */
+@keyframes heroFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes floatSlow {
   0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
   100% { transform: translateY(0px) rotate(0deg); }
 }
 
@@ -19,20 +32,44 @@
 }
 
 @keyframes pulseRipple {
-  0% { transform: scale(0.8); opacity: 1; }
-  100% { transform: scale(2.4); opacity: 0; }
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
 }
 
 @keyframes pulseAmbientGlow {
-  0% { opacity: 0.25; transform: scale(0.96); }
-  50% { opacity: 0.45; transform: scale(1.04); }
-  100% { opacity: 0.25; transform: scale(0.96); }
+  0% {
+    opacity: 0.28;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.28;
+    transform: scale(0.96);
+  }
 }
 
 @keyframes wheelBob {
-  0% { transform: translateY(0); opacity: 1; }
-  75% { transform: translateY(8px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(7px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes shimmerWave {
@@ -51,46 +88,51 @@
   height: 100vh;
   pointer-events: none;
   z-index: 0;
-  background-size: 60px 60px;
+  background-size: 50px 50px;
   background-image: 
-    linear-gradient(to right, rgba(214, 166, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 166, 184, 0.035) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+    linear-gradient(to right, rgba(214, 166, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 166, 184, 0.045) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
 }
 
 /* --------------------------------------------------------------------------
    3. Ambient Plum / Rose Glow Orbs
    -------------------------------------------------------------------------- */
-.ambient-glow-orb {
+.ambient-glow-orb,
+.ambient-orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(140px);
+  filter: blur(130px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.35;
+  opacity: 0.4;
+  will-change: transform, opacity;
 }
 
-.orb-top-corner {
-  top: -15%;
-  right: -10%;
-  width: 650px;
-  height: 650px;
+.orb-top-corner,
+.orb-top-right {
+  top: -12%;
+  right: -8%;
+  width: 620px;
+  height: 620px;
   background: radial-gradient(circle, #493047 0%, rgba(73, 48, 71, 0) 70%);
-  animation: pulseAmbientGlow 18s ease-in-out infinite alternate;
+  animation: pulseAmbientGlow 16s ease-in-out infinite alternate;
 }
 
-.orb-bottom-corner {
+.orb-bottom-corner,
+.orb-bottom-left {
   bottom: -15%;
   left: -10%;
-  width: 700px;
-  height: 700px;
+  width: 680px;
+  height: 680px;
   background: radial-gradient(circle, #261B2B 0%, rgba(38, 27, 43, 0) 70%);
-  animation: floatReverse 22s ease-in-out infinite alternate;
+  animation: floatReverse 20s ease-in-out infinite alternate;
 }
 
 /* Subtle Film Grain */
-.plum-grain {
+.plum-grain,
+.grain-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -98,7 +140,7 @@
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.03;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
@@ -111,47 +153,54 @@
   height: 100vh;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.8;
+  opacity: 0.95;
 }
 
 /* --------------------------------------------------------------------------
-   4. Custom Trailing Cursor (Desktop Only)
+   4. Custom Centered Trailing Cursor (Desktop Only)
    -------------------------------------------------------------------------- */
-.cursor-dot,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  background-color: var(--color-rose-gold);
+  box-shadow: 0 0 10px rgba(var(--color-rose-gold-rgb), 0.7);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
 .cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: opacity 0.3s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.cursor-dot {
-  width: 7px;
-  height: 7px;
-  background-color: var(--color-rose-gold);
-}
-
-.cursor-ring {
   width: 36px;
   height: 36px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
   border: 1.5px solid var(--color-rose-gold);
-  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+  background: rgba(var(--color-rose-gold-rgb), 0.04);
+  opacity: 0;
+  transition: opacity 0.25s ease,
+              width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease,
               background-color 0.25s ease,
-              opacity 0.3s ease;
+              border-color 0.25s ease;
+  will-change: transform, width, height;
 }
 
 .cursor-ring.cursor-hover {
-  width: 54px;
-  height: 54px;
-  background-color: rgba(var(--color-rose-gold-rgb), 0.12);
+  width: 52px;
+  height: 52px;
   border-color: var(--color-soft-blush);
+  background-color: rgba(var(--color-rose-gold-rgb), 0.16);
+  backdrop-filter: blur(2px);
 }
 
 @media (pointer: coarse) {
@@ -162,33 +211,46 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. Scroll Reveal System
+   5. Hero Entrance & Staggered Reveal
+   -------------------------------------------------------------------------- */
+.hero-editorial-grid > .hero-content-col,
+.hero-split-grid > .hero-intro-col {
+  animation: heroFadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-editorial-grid > .hero-visual-col,
+.hero-split-grid > .hero-portrait-col {
+  animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* --------------------------------------------------------------------------
+   6. Scroll Reveal System
    -------------------------------------------------------------------------- */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }
 
 /* --------------------------------------------------------------------------
-   6. 3D Card Tilt Base
+   7. 3D Card Tilt Micro-Interaction
    -------------------------------------------------------------------------- */
 [data-tilt] {
-  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.35s ease,
               border-color 0.35s ease;
-  will-change: transform;
-  transform-style: preserve-3d;
 }
 
 /* --------------------------------------------------------------------------
-   7. Prefers-Reduced-Motion Accessibility
+   8. Prefers-Reduced-Motion Accessibility
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -200,6 +262,7 @@
 
   #bg-canvas,
   .ambient-glow-orb,
+  .ambient-orb,
   .cursor-dot,
   .cursor-ring {
     display: none !important;

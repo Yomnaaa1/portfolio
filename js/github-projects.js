@@ -346,8 +346,13 @@ const GitHubProjects = (() => {
       container.appendChild(card);
     });
 
-    if (window.AnimationEngine && window.AnimationEngine.initTiltCards) {
-      window.AnimationEngine.initTiltCards();
+    if (window.AnimationEngine) {
+      if (typeof window.AnimationEngine.initScrollReveal === 'function') {
+        window.AnimationEngine.initScrollReveal();
+      }
+      if (typeof window.AnimationEngine.initTiltCards === 'function') {
+        window.AnimationEngine.initTiltCards();
+      }
     }
   }
 
