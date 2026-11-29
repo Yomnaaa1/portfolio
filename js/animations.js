@@ -139,7 +139,9 @@ const AnimationEngine = (() => {
         }
       }
       draw() {
-        ctx.fillStyle = `rgba(214, 166, 184, ${this.alpha})`;
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const color = isLight ? `rgba(176, 93, 120, ${this.alpha * 0.85})` : `rgba(214, 166, 184, ${this.alpha})`;
+        ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.closePath();
@@ -156,6 +158,7 @@ const AnimationEngine = (() => {
     }
 
     function connectLines() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const maxDistance = 130;
       for (let a = 0; a < particles.length; a++) {
         for (let b = a + 1; b < particles.length; b++) {
@@ -164,8 +167,8 @@ const AnimationEngine = (() => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * 0.22;
-            ctx.strokeStyle = `rgba(214, 166, 184, ${alpha})`;
+            const alpha = (1 - dist / maxDistance) * (isLight ? 0.26 : 0.22);
+            ctx.strokeStyle = isLight ? `rgba(176, 93, 120, ${alpha})` : `rgba(214, 166, 184, ${alpha})`;
             ctx.lineWidth = 0.85;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
@@ -180,8 +183,8 @@ const AnimationEngine = (() => {
         const mdy = mouse.y - particles[a].y;
         const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
         if (mdist < mouse.radius) {
-          const mAlpha = (1 - mdist / mouse.radius) * 0.28;
-          ctx.strokeStyle = `rgba(232, 217, 223, ${mAlpha})`;
+          const mAlpha = (1 - mdist / mouse.radius) * (isLight ? 0.35 : 0.28);
+          ctx.strokeStyle = isLight ? `rgba(156, 88, 128, ${mAlpha})` : `rgba(232, 217, 223, ${mAlpha})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(particles[a].x, particles[a].y);

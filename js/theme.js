@@ -1,7 +1,7 @@
 /**
  * ==============================================================================
  * YOMNA MOHAMED — THEME ENGINE
- * Design: Creative Forest (#181C14) & Blush (#FFF5E4)
+ * Aesthetics: Dark Plum (#17111D) & Soft Rose Quartz (#FAF6F8)
  * Handles Dark/Light switching, localStorage persistence, and meta synchronization
  * ==============================================================================
  */
@@ -17,7 +17,7 @@ const ThemeEngine = (() => {
     const themeToggleBtn = document.getElementById('theme-toggle');
     const savedTheme = localStorage.getItem(STORAGE_KEY);
 
-    // Default to 'dark' (Forest) as primary identity
+    // Default to 'dark' (Elegant Plum) as primary identity
     const initialTheme = savedTheme || 'dark';
     applyTheme(initialTheme);
 
@@ -30,15 +30,15 @@ const ThemeEngine = (() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem(STORAGE_KEY, theme);
 
-    // Update browser navigation bar color
+    // Update browser address bar color
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', theme === 'dark' ? '#181C14' : '#FFF5E4');
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#17111D' : '#FAF6F8');
     }
 
     const toggleBtn = document.getElementById('theme-toggle');
     if (toggleBtn) {
-      toggleBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-      toggleBtn.setAttribute('title', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+      toggleBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+      toggleBtn.setAttribute('title', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
     }
   }
 
@@ -48,7 +48,7 @@ const ThemeEngine = (() => {
     applyTheme(nextTheme);
 
     if (window.showToastNotification) {
-      window.showToastNotification(`Switched to ${nextTheme === 'dark' ? 'Forest (Dark)' : 'Blush (Light)'} theme`);
+      window.showToastNotification(`Switched to ${nextTheme === 'dark' ? 'Dark Plum' : 'Soft Rose'} mode`);
     }
   }
 
