@@ -49,6 +49,12 @@
     align-items: center;
   }
 
+  .hero-subtitle-badge {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .hero-lead-intro,
   .hero-bio {
     margin-left: auto;
@@ -195,15 +201,32 @@
   }
 
   .plum-timeline-entry,
-  .learning-item,
-  .education-timeline-card {
+  .learning-item {
     padding: 1.6rem;
     margin-left: 1rem;
   }
 
-  .timeline-luminous-node,
-  .learning-marker,
+  .education-timeline-card {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
   .edu-icon-col {
+    flex-direction: row;
+    height: auto;
+    gap: 1rem;
+  }
+
+  .edu-vertical-line {
+    display: none;
+  }
+
+  .edu-grade-box {
+    text-align: left;
+  }
+
+  .timeline-luminous-node,
+  .learning-marker {
     left: -2.1rem;
   }
 
