@@ -314,17 +314,29 @@ function initProfileImageFallback() {
   const placeholderUI = document.getElementById('portrait-placeholder');
   if (!img || !placeholderUI) return;
 
-  img.addEventListener('load', () => {
-    // If real image exists and loaded, show image and hide placeholder
+  const showImage = () => {
     img.style.display = 'block';
     placeholderUI.style.display = 'none';
-  });
+  };
 
-  img.addEventListener('error', () => {
-    // Keep placeholder visible if image file is not present yet
+  const showPlaceholder = () => {
     img.style.display = 'none';
     placeholderUI.style.display = 'flex';
+  };
+
+  if (img.complete) {
+    if (img.naturalWidth > 0) {
+      showImage();
+    } else {
+      showPlaceholder();
+    }
+  }
+
+  img.addEventListener('load', () => {
+    if (img.naturalWidth > 0) showImage();
   });
+
+  img.addEventListener('error', showPlaceholder);
 }
 
 function escapeHTML(str) {

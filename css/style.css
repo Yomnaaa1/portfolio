@@ -629,6 +629,14 @@ p {
   width: fit-content;
 }
 
+.greeting-text {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-rose-gold);
+}
+
 .live-pulse {
   width: 7px;
   height: 7px;
@@ -685,6 +693,14 @@ p {
   width: fit-content;
 }
 
+.greeting-text {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-rose-gold);
+}
+
 .sub-dot {
   width: 4px;
   height: 4px;
@@ -725,7 +741,16 @@ p {
 .hero-socials {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.15rem;
+}
+
+.social-icons-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .hero-social-label,
