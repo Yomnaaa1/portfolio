@@ -249,48 +249,16 @@ function initEmailCopy() {
   });
 }
 
-// 4. CV Modal Preview & Download Handler
+// 4. CV Download Handler
 function initCVModal() {
   const cvBtn = document.getElementById('download-cv-btn');
-  const modal = document.getElementById('cv-preview-modal');
-  const closeBtn = document.getElementById('cv-modal-close');
-  const cancelBtn = document.getElementById('cv-modal-cancel');
-  const printBtn = document.getElementById('cv-modal-print');
+  if (!cvBtn) return;
 
-  if (!cvBtn || !modal) return;
-
-  const openModal = (e) => {
-    e.preventDefault();
-    modal.hidden = false;
-    setTimeout(() => modal.classList.add('is-active'), 10);
-    document.body.style.overflow = 'hidden';
-    if (closeBtn) closeBtn.focus();
-  };
-
-  const closeModal = () => {
-    modal.classList.remove('is-active');
-    setTimeout(() => {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-      cvBtn.focus();
-    }, 300);
-  };
-
-  cvBtn.addEventListener('click', openModal);
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
+  cvBtn.addEventListener('click', () => {
+    if (window.showToastNotification) {
+      window.showToastNotification('Downloading Yomna-Mohamed-CV.pdf...');
+    }
   });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
-  });
-
-  if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
-  }
 }
 
 // 5. Back to Top Button
