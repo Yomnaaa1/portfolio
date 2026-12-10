@@ -13,8 +13,18 @@ const GitHubProjects = (() => {
   const CACHE_KEY = 'yomna_github_repos_cache';
   const CACHE_TIMESTAMP_KEY = 'yomna_github_repos_time';
 
-  // Verified projects will be added here once approved by Yomna
-  const curatedProjects = [];
+  // Verified projects approved by Yomna
+  const curatedProjects = [
+    {
+      title: 'Dar — Full-Stack E-Commerce & Order Management Platform',
+      description:
+        'Bilingual (AR/EN) clothing storefront and order management system built with Node.js, Express 5, MongoDB, and Angular 22. Features JWT role-based manager auth, Paymob online checkout with HMAC webhook verification, and a persistent MongoDB-backed email confirmation queue.',
+      language: 'Node.js · Angular',
+      isFeatured: true,
+      image: 'assets/images/project-ecommerce.svg',
+      htmlUrl: 'https://github.com/Yomnaaa1/dar-ecommerce-platform',
+    },
+  ];
 
   let currentLanguageFilter = 'all';
 
@@ -59,6 +69,8 @@ const GitHubProjects = (() => {
       `;
       return;
     }
+
+    if (statusBar) statusBar.style.display = 'none';
 
     renderFilterChips();
     renderCards();
